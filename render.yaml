@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: kalam-kavalan
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: APP_NAME
+        value: KALAM KAVALAN
+      - key: APP_ENV
+        value: production
+      - key: AI_PROVIDER
+        value: local
+      - key: ENABLE_OCR
+        value: "true"
+      - key: ENABLE_TRANSFORMERS
+        value: "false"
+      - key: PORT
+        value: "10000"
+      - key: SECRET_KEY
+        generateValue: true
