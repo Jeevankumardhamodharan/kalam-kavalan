@@ -1,0 +1,85 @@
+@import '@xyflow/react/dist/style.css';
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --kk-bg: #F1F5F9;
+  --kk-sidebar: #FFFFFF;
+  --kk-panel: #FFFFFF;
+  --kk-panel-alt: #F8FAFC;
+  --kk-border: #CBD5E1;
+  --kk-text: #0F172A;
+  --kk-muted: #475569;
+}
+
+.dark {
+  --kk-bg: #08111F;
+  --kk-sidebar: #0B1628;
+  --kk-panel: #111E32;
+  --kk-panel-alt: #0D192B;
+  --kk-border: #1E324F;
+  --kk-text: #F1F5F9;
+  --kk-muted: #94A3B8;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--kk-bg);
+  color: var(--kk-text);
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+@layer components {
+  .kk-card {
+    @apply rounded-lg border border-kk-border bg-kk-panel;
+  }
+  .kk-btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md bg-kk-accent px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .kk-btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-kk-border bg-kk-panelAlt px-3 py-2 text-xs font-medium text-kk-text transition hover:border-kk-accent disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .kk-input {
+    @apply w-full rounded-md border border-kk-border bg-kk-panelAlt px-3 py-2 text-xs text-kk-text placeholder:text-kk-muted focus:border-kk-accent focus:outline-none;
+  }
+}
+
+/* Leaflet container styling in dark mode */
+.dark .leaflet-container {
+  background: #08111f;
+}
+.leaflet-popup-content-wrapper {
+  background: #111e32;
+  color: #f1f5f9;
+  border: 1px solid #1e324f;
+  border-radius: 8px;
+}
+.leaflet-popup-tip {
+  background: #111e32;
+}

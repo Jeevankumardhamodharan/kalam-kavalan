@@ -1,0 +1,16 @@
+{
+  "seed": 20261227,
+  "total_records": 300,
+  "language_counts": {
+    "ta": 100,
+    "en": 100,
+    "ta-en": 100
+  },
+  "label_counts": {
+    "scam": 120,
+    "genuine": 156,
+    "unverified": 24
+  },
+  "unique_campaigns": 42,
+  "is_synthetic_demo_data": true
+}
