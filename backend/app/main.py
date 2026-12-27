@@ -33,6 +33,7 @@ from fastapi import (
 )
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from sqlalchemy import desc, func, or_
 from sqlalchemy.orm import Session
@@ -2087,3 +2088,25 @@ def list_audit_logs(
             for r in rows
         ],
     }
+
+
+# ------------------------------------------------------------------
+# Production Static SPA Serving (when built frontend is present)
+# ------------------------------------------------------------------
+_STATIC_DIR = ROOT / "static"
+if _STATIC_DIR.exists():
+    _assets_dir = _STATIC_DIR / "assets"
+    if _assets_dir.exists():
+        app.mount("/assets", StaticFiles(directory=str(_assets_dir)), name="assets")
+
+    @app.get("/{full_path:path}")
+    def serve_spa(full_path: str):
+        if full_path.startswith(("api/", "ws/", "docs", "redoc", "openapi.json")):
+            raise HTTPException(status_code=404, detail="Endpoint not found.")
+        candidate = (_STATIC_DIR / full_path).resolve()
+        if full_path and candidate.is_file() and str(candidate).startswith(str(_STATIC_DIR.resolve())):
+            return FileResponse(str(candidate))
+        index_file = _STATIC_DIR / "index.html"
+        if index_file.exists():
+            return FileResponse(str(index_file))
+        raise HTTPException(status_code=404, detail="Frontend build not found.")
